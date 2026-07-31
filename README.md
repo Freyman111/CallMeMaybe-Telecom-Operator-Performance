@@ -1,5 +1,21 @@
 # 📞 CallMeMaybe - Telecom Operator Performance Analysis
 
+CallMeMaybe-Telecom-Operator-Performance/
+
+│
+├── README.md
+├── requirements.txt
+│
+├── images/
+│   ├── inefficient_by_operator.png
+│   ├── missed_calls_by_operator.png
+│   └── waiting_time_by_operator.png
+│
+└── notebooks/
+    ├── CallMeMaybe - Telecom Operator Performance Analysis.ipynb
+    └── Data/
+        ├── telecom_clients.csv
+        └── telecom_dataset_new.csv
 
 
 ## 📌 Descripción del proyecto
