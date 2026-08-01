@@ -1,22 +1,5 @@
 # 📞 CallMeMaybe - Telecom Operator Performance Analysis
 
-CallMeMaybe-Telecom-Operator-Performance/
-
-│
-├── README.md
-├── requirements.txt
-│
-├── images/
-│   ├── inefficient_by_operator.png
-│   ├── missed_calls_by_operator.png
-│   └── waiting_time_by_operator.png
-│
-└── notebooks/
-    ├── CallMeMaybe - Telecom Operator Performance Analysis.ipynb
-    └── Data/
-        ├── telecom_clients.csv
-        └── telecom_dataset_new.csv
-
 
 ## 📌 Descripción del proyecto
 
@@ -40,21 +23,44 @@ La empresa desea identificar operadores que puedan estar presentando problemas d
 El objetivo final es detectar oportunidades de mejora y optimizar la calidad del servicio.
 
 ---
+## 📊 Resultados clave
 
-##  Estructura del proyecto 
+| Indicador | Resultado |
+|------------|----------:|
+| Registros analizados | 53,902 |
+| Registros después de limpieza | 41,491 |
+| Operadores evaluados | 1,092 |
+| Operadores identificados como ineficientes | 127 |
+| Porcentaje de operadores ineficientes | 11.63% |
 
+## 📈 KPIs analizados
 
-CallMeMaybe-Telecom-Operator-Performance/
-│
-├── README.md
-│
-├── notebooks/
-│ └── CallMeMaybe_Telecom_Operator_Performance_Analysis.ipynb
-│
-└── data/
-├── telecom-clients.csv
-└── telecom_dataset_new.csv
+Durante el análisis se construyeron indicadores para evaluar el desempeño de cada operador:
 
+- 📞 Total de llamadas gestionadas
+- ❌ Número de llamadas perdidas
+- ⏳ Tiempo promedio de espera
+- ☎️ Cantidad de llamadas salientes
+- ⏱️ Duración total de llamadas
+
+## 💼 Valor para el negocio
+
+El análisis permitió identificar operadores con menor desempeño operativo mediante indicadores cuantitativos y validación estadística.
+
+Los resultados pueden utilizarse para:
+
+- Optimizar la asignación de operadores.
+- Detectar necesidades de capacitación.
+- Reducir tiempos de espera.
+- Disminuir llamadas perdidas.
+- Mejorar la experiencia del cliente.
+
+## 🔍 Principales hallazgos
+
+- Se identificaron operadores con tiempos de espera significativamente superiores al promedio.
+- Los operadores clasificados como ineficientes concentraron un mayor número de llamadas perdidas.
+- La prueba Mann–Whitney confirmó diferencias estadísticamente significativas en las llamadas perdidas entre operadores eficientes e ineficientes.
+- La clasificación basada en percentiles permitió detectar operadores que requieren seguimiento operativo.
 
 ---
 
@@ -74,7 +80,7 @@ CallMeMaybe-Telecom-Operator-Performance/
 
 ### 1. Carga y exploración de datos
 
-Se realizó la lectura del conjunto de datos y una revisión inicial para conocer:
+Se realizó la lectura del conjunto de datos y una revisión inicial por conocer:
 
 - Número de registros.
 - Tipos de datos.
@@ -94,7 +100,7 @@ Se realizaron procesos como:
 
 ---
 
-### 3. Análisis exploratorio de datos (EDA)
+###  Análisis exploratorio de datos (EDA)
 
 Se analizaron variables relacionadas con el desempeño de los operadores:
 
@@ -143,7 +149,6 @@ A partir de los indicadores definidos se realizó una clasificación de operador
 
 La clasificación permitió identificar operadores que requieren seguimiento debido a una combinación de factores como mayor cantidad de llamadas perdidas y tiempos de espera superiores al comportamiento esperado.
 
-### 4. Identificación de operadores ineficientes
 
 Se definieron criterios para detectar operadores con bajo rendimiento utilizando métricas estadísticas.
 
@@ -155,7 +160,7 @@ Los operadores fueron evaluados considerando:
 
 ---
 
-### 5. Pruebas estadísticas
+###  Pruebas estadísticas
 
 Se aplicaron pruebas de hipótesis utilizando la prueba no paramétrica:
 
@@ -171,31 +176,22 @@ Nivel de significancia utilizado:
 Los resultados indicaron diferencias estadísticamente significativas principalmente en la variable de llamadas perdidas, evidenciando una relación entre este indicador y la clasificación de eficiencia operativa.
 ---
 
-## 📈 Resultados principales
+## 📈 Resultados del análisis
 
-Después del análisis de desempeño por operador, se construyó una tabla de indicadores operativos que permitió evaluar la eficiencia individual.
+Después del proceso de limpieza y transformación de datos, se evaluó el desempeño operativo de los operadores mediante indicadores clave y pruebas estadísticas.
 
-Las principales métricas analizadas fueron:
+### Identificación de operadores con bajo desempeño
 
-- Cantidad total de llamadas gestionadas.
-- Número de llamadas perdidas.
+Para clasificar los operadores se analizaron:
+
+- Cantidad de llamadas perdidas.
 - Tiempo promedio de espera.
-- Duración total de llamadas.
 - Cantidad de llamadas salientes.
 
-A partir de estos indicadores se clasificaron los operadores según su nivel de eficiencia.
+Se definieron como potencialmente ineficientes aquellos operadores que presentaron valores superiores al percentil 75 en llamadas perdidas y tiempo de espera.
 
-Los operadores fueron considerados potencialmente ineficientes cuando presentaban valores elevados en métricas críticas como llamadas perdidas y tiempos de espera.
+El análisis permitió identificar **127 operadores críticos**, equivalentes al **11.63%** del total evaluado.
 
-Ejemplo de indicadores obtenidos:
-
-| Operador | Llamadas gestionadas | Llamadas perdidas | Tiempo de espera | Clasificación |
-|----------|----------------------|-------------------|------------------|---------------|
-| 879896 | 930 | 47 | 104.91 | Ineficiente |
-| 879898 | 7312 | 89 | 459.69 | Ineficiente |
-| 880020 | 45 | 6 | 14.00 | Eficiente |
-| 880022 | 197 | 29 | 53.97 | Ineficiente |
----
 ## 📊 Visualizaciones del análisis
 
 Durante el análisis exploratorio se generaron diferentes visualizaciones para comprender el comportamiento de las llamadas y evaluar el desempeño de los operadores.
@@ -232,25 +228,48 @@ Los principales factores asociados a una menor eficiencia fueron:
 
 Estos resultados permiten orientar acciones de mejora como capacitación, seguimiento individual y revisión de procesos operativos.
 
-##  Conclusiones
 
-El análisis permitió establecer indicadores clave para evaluar el desempeño operativo del equipo de atención.
+### Conclusión
 
-La metodología aplicada puede ser utilizada como herramienta de apoyo para supervisores, permitiendo identificar oportunidades de mejora y optimizar la experiencia del cliente.
+El análisis permitió identificar operadores con oportunidades de mejora relacionadas principalmente con llamadas perdidas y tiempos elevados de espera.
+
+Se recomienda revisar estos operadores para evaluar factores como carga laboral, distribución de llamadas, disponibilidad y posibles necesidades de capacitación.
+
+
 
 ---
+##  Estructura del proyecto 
+
+
+CallMeMaybe-Telecom-Operator-Performance/
+│
+├── README.md
+│
+├── notebooks/
+│ └── CallMeMaybe_Telecom_Operator_Performance_Analysis.ipynb
+│
+└── data/
+├── telecom-clients.csv
+└── telecom_dataset_new.csv
+
 ## ▶️ Ejecución del proyecto
 
 1. Clonar el repositorio:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/Freyman111/CallMeMaybe-Telecom-Operator-Performance.git
 
-## Autor
+2. instalar dependencias 
+pip install -r requirements.txt
+
+3. ejecutar el notebook
+
+notebooks/CallMeMaybe_Telecom_Operator_Performance_Analysis.ipynb
+
+## 👤 Autor
 
 **Freyma Rodríguez Álvarez**
 
 Ingeniero Industrial | Analista de Datos
 
 Python | SQL | Análisis Exploratorio | Optimización de procesos
-
